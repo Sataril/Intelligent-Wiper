@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(iconv -f UTF-8 -t GBK NET/device/src/esp8266.c)",
+      "Bash(iconv -f UTF-8 -t GBK SYSTEM/usart/usart.c)",
+      "Bash(dir \"E:\\\\大三下\\\\通信综合实验\\\\project.6.10\\(3\\)\\\\project.6.10\\\\NET\" /s /b)",
+      "Bash(dir *)",
+      "Bash(iconv -f UTF-8 -t GBK NET/onenet/src/onenet.c)"
+    ]
+  }
+}
