@@ -1,0 +1,129 @@
+<!--pages/control/control.wxml - 控制页：模式切换与电机调速-->
+<view class="container">
+  <!-- 当前数据概览 -->
+  <view class="card">
+    <view class="card-title">实时数据</view>
+    <view class="data-row">
+      <text class="data-label">潮湿度</text>
+      <view class="data-value-right">
+        <image class="rain-icon-small" src="{{rainIcon}}" mode="aspectFit"></image>
+        <text class="data-value" style="color: {{rainLevel.color}};">{{rainPercent}}%</text>
+        <text class="data-sub">({{rainLevel.label}})</text>
+      </view>
+    </view>
+    <view class="data-row">
+      <text class="data-label">传感器数值</text>
+      <text class="data-value text-muted">{{rainRaw}} / 4096</text>
+    </view>
+    <view class="data-row">
+      <text class="data-label">电机状态</text>
+      <text class="data-value {{motorStatus > 0 ? 'text-primary' : 'text-muted'}}">
+        {{motorStatusLabel}}
+      </text>
+    </view>
+    <view class="data-row">
+      <text class="data-label">更新时间</text>
+      <text class="data-value text-muted" style="font-size:24rpx;">{{lastUpdateTime}}</text>
+    </view>
+  </view>
+
+  <!-- 模式切换 -->
+  <view class="card">
+    <view class="card-title">运行模式</view>
+    <view class="mode-switch-row">
+      <view class="mode-label">
+        <text class="mode-name {{isAutoMode ? 'text-success' : 'text-warning'}}">
+          {{isAutoMode ? '自动模式' : '手动模式'}}
+        </text>
+        <text class="mode-desc">
+          {{isAutoMode ? '硬件根据雨量自动调节电机速度' : '小程序远程控制电机转速'}}
+        </text>
+      </view>
+      <switch
+        checked="{{isAutoMode}}"
+        bindchange="onModeSwitch"
+        color="#3d77ff"
+      />
+    </view>
+  </view>
+
+  <!-- 手动控制区域 -->
+  <view class="card {{sliderDisabled ? 'card-disabled' : ''}}">
+    <view class="card-title">电机调速</view>
+
+    <!-- 档位指示 -->
+    <view class="speed-indicator">
+      <text class="speed-label {{sliderDisabled ? 'speed-disabled' : ''}}">
+        {{ctrlSignalLabel}}
+      </text>
+      <text class="speed-gear {{sliderDisabled ? 'speed-disabled' : ''}}">
+        档位 {{ctrlSignal}}
+      </text>
+    </view>
+
+    <!-- 滑动条 -->
+    <view class="slider-container">
+      <view class="slider-marks flex-between">
+        <text>停止</text>
+        <text>低速</text>
+        <text>中速</text>
+        <text>高速</text>
+      </view>
+      <slider
+        min="0"
+        max="3"
+        step="1"
+        value="{{ctrlSignal}}"
+        disabled="{{sliderDisabled}}"
+        bindchanging="onSliderChanging"
+        bindchange="onSliderChange"
+        activeColor="{{sliderDisabled ? '#c8d6e5' : '#3d77ff'}}"
+        backgroundColor="#e8ecf4"
+        block-size="26"
+        show-value="{{false}}"
+      />
+    </view>
+
+    <!-- 快捷档位按钮 -->
+    <view class="speed-buttons">
+      <button
+        class="speed-btn {{ctrlSignal == 0 ? 'speed-btn-active' : ''}}"
+        data-speed="0"
+        bindtap="onSpeedButtonTap"
+        disabled="{{sliderDisabled}}"
+      >停止</button>
+      <button
+        class="speed-btn {{ctrlSignal == 1 ? 'speed-btn-active' : ''}}"
+        data-speed="1"
+        bindtap="onSpeedButtonTap"
+        disabled="{{sliderDisabled}}"
+      >低速</button>
+      <button
+        class="speed-btn {{ctrlSignal == 2 ? 'speed-btn-active' : ''}}"
+        data-speed="2"
+        bindtap="onSpeedButtonTap"
+        disabled="{{sliderDisabled}}"
+      >中速</button>
+      <button
+        class="speed-btn {{ctrlSignal == 3 ? 'speed-btn-active' : ''}}"
+        data-speed="3"
+        bindtap="onSpeedButtonTap"
+        disabled="{{sliderDisabled}}"
+      >高速</button>
+    </view>
+
+    <view class="hint-text" wx:if="{{sliderDisabled}}">
+      请先切换到手动模式以启用调速
+    </view>
+  </view>
+
+  <!-- 强制上报按钮 -->
+  <view class="card">
+    <button class="force-report-btn" bindtap="onForceReport" loading="{{forcingReport}}" disabled="{{forcingReport}}">
+      {{forcingReport ? '发送中...' : '强制上报数据'}}
+    </button>
+    <view class="force-report-desc">
+      通过 MQTT 协议向 ESP8266 发送指令，<br/>强制设备立即上报一次数据并刷新
+    </view>
+  </view>
+</view>

@@ -40,7 +40,7 @@ typedef struct {
     char password[32];
 } wifi_info_t;
 
-#define ONENET_DATA_NUM  2
+#define ONENET_DATA_NUM  4
 
 extern onenet_pub_data_t onenet_data[ONENET_DATA_NUM];
 extern mqtt_info_t mqtt_info;
@@ -48,6 +48,8 @@ extern wifi_info_t wifi_info;
 
 uint8_t onenet_mqtt_publish_post_data(onenet_pub_data_t *data, uint8_t data_num);
 uint8_t onenet_mqtt_get_topic_data(char *topic, char *str, onenet_mqtt_topic_data_t *out);
+void    onenet_mqtt_parse_property_set(char *json_data, char *msg_id_out);
+uint8_t onenet_mqtt_response_property_set(char *msg_id, uint8_t code, char *msg);
 void    onenet_data_update(void);
 
 #endif

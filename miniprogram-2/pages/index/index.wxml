@@ -1,0 +1,72 @@
+<!--pages/index/index.wxml - 首页：系统概况-->
+<view class="container">
+  <!-- 顶部概览卡片（蓝色背景） -->
+  <view class="overview-card">
+    <view class="overview-header flex-between">
+      <view class="flex-row">
+        <view class="status-dot {{isOnline ? 'dot-online' : 'dot-offline'}}"></view>
+        <text>{{isOnline ? '设备在线' : '设备离线'}}</text>
+      </view>
+      <view class="flex-row" bindtap="onRefresh">
+        <text class="overview-time">{{lastUpdateTime || '获取中...'}}</text>
+        <text class="refresh-icon">↻</text>
+      </view>
+    </view>
+
+    <!-- 雨量主显示区 -->
+    <view class="rain-hero">
+      <image class="rain-hero-icon" src="{{rainIcon}}" mode="aspectFit"></image>
+      <view class="rain-percent-row">
+        <text class="rain-big-num">{{rainPercent}}</text>
+        <text class="rain-unit">%</text>
+      </view>
+      <view class="rain-level-tag" style="background-color: {{rainLevel.color}};">
+        {{rainLevel.label}}
+      </view>
+      <view class="rain-raw-row">
+        <text class="rain-raw-label">传感器数值</text>
+        <text class="rain-raw-value">{{rainRaw}}</text>
+        <text class="rain-raw-range">/ 4096</text>
+      </view>
+    </view>
+
+    <!-- 雨量进度条 -->
+    <view class="rain-bar">
+      <view class="rain-bar-bg">
+        <view class="rain-bar-fill" style="width: {{rainPercent}}%; background-color: {{rainLevel.color}};"></view>
+      </view>
+      <view class="rain-bar-marks flex-between">
+        <text>0</text><text>20</text><text>40</text><text>70</text><text>100</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 设备状态卡片 -->
+  <view class="card">
+    <view class="card-title">设备状态</view>
+    <view class="data-row">
+      <text class="data-label">电机状态</text>
+      <text class="data-value {{motorStatus > 0 ? 'text-primary' : 'text-muted'}}">
+        {{motorStatusLabel}}
+      </text>
+    </view>
+    <view class="data-row">
+      <text class="data-label">运行模式</text>
+      <text class="data-value {{isAutoMode ? 'text-success' : 'text-warning'}}">
+        {{isAutoMode ? '自动模式' : '手动模式'}}
+      </text>
+    </view>
+    <view class="data-row" wx:if="{{!isAutoMode}}">
+      <text class="data-label">控制信号</text>
+      <text class="data-value text-warning">{{util.getMotorLabel(ctrlSignal)}}</text>
+    </view>
+  </view>
+</view>
+
+<wxs module="util">
+  var getMotorLabel = function(status) {
+    var labels = ['停止', '低速档位', '中速档位', '高速档位'];
+    return labels[status] || '未知';
+  };
+  module.exports = { getMotorLabel: getMotorLabel };
+</wxs>

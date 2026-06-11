@@ -1,0 +1,206 @@
+/* pages/history/history.wxss - 历史记录页样式（蓝色主题） */
+
+/* ========== 图表卡片 ========== */
+.chart-card {
+  padding: 16rpx;
+  position: relative;
+}
+
+.rain-chart {
+  display: block;
+  width: 100%;
+  background-color: #fff;
+  border-radius: 12rpx;
+}
+
+.chart-empty-hint {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: #8e9eab;
+  font-size: 26rpx;
+}
+
+/* ========== 统计网格 ========== */
+.stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16rpx;
+}
+
+.stat-item {
+  text-align: center;
+  padding: 24rpx 12rpx;
+  border-radius: 16rpx;
+}
+
+.stat-blue {
+  background-color: #eef4ff;
+}
+
+.stat-orange {
+  background-color: #fff8f0;
+}
+
+.stat-green {
+  background-color: #eafaf0;
+}
+
+.stat-purple {
+  background-color: #f5eeff;
+}
+
+.stat-value {
+  font-size: 44rpx;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #333;
+}
+
+.stat-label {
+  font-size: 24rpx;
+  color: #7f8ba6;
+  margin-top: 4rpx;
+}
+
+.stat-sub {
+  font-size: 20rpx;
+  color: #b0bec5;
+  margin-top: 2rpx;
+}
+
+/* ========== 列表 ========== */
+.list-header {
+  margin-bottom: 4rpx;
+}
+
+.list-count {
+  font-size: 24rpx;
+  color: #8e9eab;
+}
+
+.empty-list {
+  text-align: center;
+  color: #8e9eab;
+  padding: 44rpx 0;
+  font-size: 26rpx;
+}
+
+.history-item {
+  padding: 18rpx 0;
+  border-bottom: 1rpx solid #f5f7ff;
+}
+
+.history-item:last-child {
+  border-bottom: none;
+}
+
+.history-item-header {
+  margin-bottom: 8rpx;
+}
+
+.history-time {
+  font-size: 26rpx;
+  color: #333;
+  font-weight: 500;
+}
+
+.history-mode {
+  font-size: 24rpx;
+  font-weight: 600;
+}
+
+.history-item-body {
+  font-size: 26rpx;
+}
+
+.history-label {
+  color: #8e9eab;
+}
+
+.history-rain-group {
+  display: flex;
+  align-items: baseline;
+  gap: 4rpx;
+}
+
+.history-rain-value {
+  font-weight: 600;
+  font-size: 28rpx;
+}
+
+.history-rain-sub {
+  font-size: 22rpx;
+  color: #b0bec5;
+}
+
+/* ========== 底部操作 ========== */
+.action-footer {
+  padding: 24rpx 0;
+  margin-top: 8rpx;
+}
+
+/* ========== 弹窗 ========== */
+.modal-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  width: 560rpx;
+  background-color: #fff;
+  border-radius: 24rpx;
+  padding: 48rpx 40rpx 32rpx;
+  text-align: center;
+}
+
+.modal-icon {
+  font-size: 64rpx;
+  margin-bottom: 16rpx;
+}
+
+.modal-title {
+  font-size: 34rpx;
+  font-weight: 700;
+  color: #333;
+  margin-bottom: 12rpx;
+}
+
+.modal-desc {
+  font-size: 26rpx;
+  color: #8e9eab;
+  line-height: 1.6;
+  margin-bottom: 32rpx;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 20rpx;
+}
+
+.modal-btn {
+  flex: 1;
+  font-size: 28rpx;
+  padding: 20rpx 0;
+  border-radius: 14rpx;
+  border: none;
+}
+
+.modal-btn-cancel {
+  background-color: #f0f2f8;
+  color: #7f8ba6;
+}
+
+.modal-btn-confirm {
+  background-color: #ff5252;
+  color: #fff;
+}

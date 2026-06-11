@@ -42,3 +42,4 @@
 .\objects\main.o: ..\NET\EmbATlink\at_driver.h
 .\objects\main.o: ..\NET\EmbATlink\at_port.h
 .\objects\main.o: ..\NET\onenet_mqtt\app_onenet_mqtt.h
+.\objects\main.o: D:\DevTools\Keil5\ARM\ARMCC\Bin\..\include\string.h

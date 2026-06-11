@@ -1,0 +1,91 @@
+<!--pages/history/history.wxml - 历史记录页（传感器原始值）-->
+<view class="container">
+  <!-- 折线图 -->
+  <view class="card chart-card">
+    <canvas
+      type="2d"
+      id="rainChart"
+      class="rain-chart"
+      style="width: {{canvasWidth}}px; height: 400px;"
+    ></canvas>
+    <view class="chart-empty-hint" wx:if="{{historyList.length === 0}}">
+      暂无数据，等待数据采集...
+    </view>
+  </view>
+
+  <!-- 统计卡片 -->
+  <view class="card">
+    <view class="card-title">统计概览</view>
+    <view class="stats-grid">
+      <view class="stat-item stat-blue">
+        <view class="stat-value">{{stats.total}}</view>
+        <view class="stat-label">记录总数</view>
+      </view>
+      <view class="stat-item stat-orange">
+        <view class="stat-value">{{stats.maxRain}}</view>
+        <view class="stat-label">最高传感器值</view>
+        <view class="stat-sub">范围 0-4096</view>
+      </view>
+      <view class="stat-item stat-green">
+        <view class="stat-value">{{stats.autoCount}}</view>
+        <view class="stat-label">自动次数</view>
+      </view>
+      <view class="stat-item stat-purple">
+        <view class="stat-value">{{stats.manualCount}}</view>
+        <view class="stat-label">手动次数</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 历史列表 -->
+  <view class="card">
+    <view class="flex-between list-header">
+      <text class="card-title" style="margin-bottom:0;padding-bottom:0;border-bottom:none;">记录列表</text>
+      <text class="list-count">最近{{historyList.length}}条</text>
+    </view>
+
+    <view wx:if="{{historyList.length === 0}}" class="empty-list">
+      暂无历史记录
+    </view>
+
+    <view wx:for="{{historyList}}" wx:key="id" class="history-item">
+      <view class="history-item-header flex-between">
+        <text class="history-time">{{item.timeStr}}</text>
+        <text class="history-mode" style="color: {{item.isAutoMode ? '#4CAF50' : '#9C27B0'}};">
+          {{item.isAutoMode ? '自动' : '手动'}}
+        </text>
+      </view>
+      <view class="history-item-body flex-between">
+        <view class="history-rain-group">
+          <text class="history-label">传感器：</text>
+          <text class="history-rain-value" style="color: {{item.rainRaw >= 2870 ? '#ff5252' : item.rainRaw >= 1640 ? '#ffb347' : '#4ecdc4'}};">
+            {{item.rainRaw}}
+          </text>
+          <text class="history-rain-sub">/ 4096</text>
+        </view>
+        <view>
+          <text class="history-label">电机：</text>
+          <text>{{item.motorStatus == 0 ? '停止' : item.motorStatus == 1 ? '低速' : item.motorStatus == 2 ? '中速' : '高速'}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 清空按钮 -->
+  <view class="action-footer" wx:if="{{historyList.length > 0}}">
+    <button class="btn-danger" bindtap="showClearConfirm">清空历史记录</button>
+  </view>
+</view>
+
+<!-- 清空确认弹窗 -->
+<view class="modal-mask" wx:if="{{showClearModal}}" bindtap="hideClearModal">
+  <view class="modal-content" catchtap>
+    <view class="modal-icon">⚠️</view>
+    <view class="modal-title">确认清空</view>
+    <view class="modal-desc">清空后将无法恢复所有历史记录，<br/>确定要清空吗？</view>
+    <view class="modal-actions">
+      <button class="modal-btn modal-btn-cancel" bindtap="hideClearModal">取消</button>
+      <button class="modal-btn modal-btn-confirm" bindtap="confirmClear">确认清空</button>
+    </view>
+  </view>
+</view>

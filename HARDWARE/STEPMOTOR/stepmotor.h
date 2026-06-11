@@ -16,11 +16,11 @@
 
 #define DIR_FORWARD         1
 #define DIR_BACKWARD        0
-#define RAIN_LOW     800
+#define RAIN_LOW     1000
 #define RAIN_HIGH    2000
-#define MOTOR_SPEED_LOW    3000
-#define MOTOR_SPEED_MID    1500
-#define MOTOR_SPEED_HIGH    800
+#define MOTOR_SPEED_LOW    4000
+#define MOTOR_SPEED_MID    2500
+#define MOTOR_SPEED_HIGH    1300
 
 void MOTOR_Init(void);
 void MOTOR_Move(uint8_t dir, uint8_t mode, uint32_t steps, uint32_t speed_us);

@@ -1,0 +1,162 @@
+/* pages/control/control.wxss - 控制页样式（蓝色主题） */
+
+/* ========== 数据行右侧 ========== */
+.data-value-right {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.rain-icon-small {
+  width: 44rpx;
+  height: 44rpx;
+}
+
+.data-sub {
+  font-size: 24rpx;
+  color: #8e9eab;
+  font-weight: 400;
+}
+
+/* ========== 模式切换 ========== */
+.mode-switch-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.mode-label {
+  flex: 1;
+}
+
+.mode-name {
+  font-size: 30rpx;
+  font-weight: 600;
+  display: block;
+}
+
+.mode-desc {
+  font-size: 24rpx;
+  color: #8e9eab;
+  display: block;
+  margin-top: 6rpx;
+}
+
+/* ========== 调速区域 ========== */
+.card-disabled {
+  opacity: 0.6;
+}
+
+.speed-indicator {
+  text-align: center;
+  padding: 20rpx 0 28rpx;
+}
+
+.speed-label {
+  font-size: 56rpx;
+  font-weight: 700;
+  color: #3d77ff;
+  display: block;
+  transition: color 0.3s;
+}
+
+.speed-label.speed-disabled {
+  color: #b0bec5;
+}
+
+.speed-gear {
+  font-size: 28rpx;
+  color: #7f8ba6;
+  margin-top: 6rpx;
+  display: block;
+}
+
+.speed-gear.speed-disabled {
+  color: #c8d6e5;
+}
+
+/* ========== 滑动条 ========== */
+.slider-container {
+  padding: 0 4rpx;
+}
+
+.slider-marks {
+  font-size: 22rpx;
+  color: #8e9eab;
+  margin-bottom: 6rpx;
+  padding: 0 8rpx;
+}
+
+/* ========== 快捷按钮 ========== */
+.speed-buttons {
+  display: flex;
+  gap: 16rpx;
+  margin-top: 32rpx;
+}
+
+.speed-btn {
+  flex: 1;
+  font-size: 26rpx;
+  padding: 18rpx 0;
+  border-radius: 14rpx;
+  border: 2rpx solid #e0e5f0;
+  background-color: #f8f9ff;
+  color: #7f8ba6;
+  text-align: center;
+  line-height: 1.4;
+  transition: all 0.2s;
+}
+
+.speed-btn:active {
+  opacity: 0.75;
+}
+
+.speed-btn-active {
+  background-color: #3d77ff;
+  color: #fff;
+  border-color: #3d77ff;
+  box-shadow: 0 4rpx 14rpx rgba(61, 119, 255, 0.3);
+}
+
+.speed-btn[disabled] {
+  opacity: 0.4;
+  background-color: #f5f5f5;
+  color: #bbb;
+  border-color: #e8e8e8;
+}
+
+/* ========== 提示文字 ========== */
+.hint-text {
+  text-align: center;
+  color: #b0bec5;
+  font-size: 22rpx;
+  margin-top: 20rpx;
+}
+
+/* ========== 强制上报按钮 ========== */
+.force-report-btn {
+  background-color: #3d77ff;
+  color: #fff;
+  border-radius: 14rpx;
+  font-size: 30rpx;
+  padding: 22rpx 0;
+  text-align: center;
+  border: none;
+  width: 100%;
+}
+
+.force-report-btn[disabled] {
+  opacity: 0.6;
+}
+
+.force-report-btn::after {
+  border: none;
+}
+
+.force-report-desc {
+  text-align: center;
+  color: #8e9eab;
+  font-size: 22rpx;
+  line-height: 1.6;
+  margin-top: 14rpx;
+}
